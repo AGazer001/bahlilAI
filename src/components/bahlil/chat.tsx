@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useRef, useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getAiResponse } from '@/app/actions';
 import type { Message } from '@/lib/types';
 import { nanoid } from 'nanoid';
@@ -87,7 +87,7 @@ function SuggestedTopics({ topics, setQuestion }: { topics: string[], setQuestio
 }
 
 export function Chat() {
-  const [formState, formAction] = useFormState(getAiResponse, initialState);
+  const [formState, formAction] = useActionState(getAiResponse, initialState);
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState('');
   const [suggestedTopics, setSuggestedTopics] = useState<string[]>([]);
