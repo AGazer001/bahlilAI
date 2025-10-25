@@ -4,7 +4,7 @@ import { answerIndonesianQuestions } from '@/ai/flows/answer-indonesian-question
 import { suggestRelevantTopics } from '@/ai/flows/suggest-relevant-topics';
 import { z } from 'zod';
 
-const questionSchema = z.string().min(1, 'Question cannot be empty.');
+const questionSchema = z.string().min(1, 'Pertanyaan tidak boleh kosong.');
 
 export async function getAiResponse(currentState: any, formData: FormData) {
   const question = formData.get('question');
@@ -33,7 +33,7 @@ export async function getAiResponse(currentState: any, formData: FormData) {
   } catch (error) {
     console.error(error);
     return {
-      error: 'An unexpected error occurred. Please try again.',
+      error: 'Terjadi kesalahan tak terduga. Silakan coba lagi.',
       answer: null,
       topics: [],
     };

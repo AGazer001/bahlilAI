@@ -3,8 +3,8 @@ import { Toaster } from "@/components/ui/toaster";
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Bahlil AI: Your Indonesian Info Bot',
-  description: 'A modern Indonesian chatbot, Bahlil AI, offering technical information about Indonesia.',
+  title: 'Bahlil AI: Bot Info Indonesia Anda',
+  description: 'Bot obrolan modern Indonesia, Bahlil AI, yang menawarkan informasi teknis tentang Indonesia.',
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

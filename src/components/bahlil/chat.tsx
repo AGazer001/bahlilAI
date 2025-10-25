@@ -18,7 +18,7 @@ const initialMessages: Message[] = [
   {
     id: nanoid(),
     role: 'assistant',
-    content: "Hello! I'm Bahlil AI. Ask me anything about Indonesia, and I'll do my best to provide you with concise, structured information.",
+    content: "Halo! Saya Bahlil AI. Tanyakan apa saja tentang Indonesia, dan saya akan berusaha memberikan informasi yang ringkas dan terstruktur.",
   },
 ];
 
@@ -39,7 +39,7 @@ function BahlilIcon({ className }: { className?: string }) {
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="icon" aria-label="Send message" disabled={pending}>
+    <Button type="submit" size="icon" aria-label="Kirim pesan" disabled={pending}>
       {pending ? <LoaderCircle className="size-5 animate-spin" /> : <SendHorizonal className="size-5" />}
     </Button>
   );
@@ -74,7 +74,7 @@ function SuggestedTopics({ topics, setQuestion }: { topics: string[], setQuestio
 
   return (
     <div className="mb-4 px-4">
-      <p className="text-sm text-muted-foreground mb-2">Suggested topics:</p>
+      <p className="text-sm text-muted-foreground mb-2">Topik yang disarankan:</p>
       <div className="flex flex-wrap gap-2">
         {topics.map((topic) => (
           <Button key={topic} variant="outline" size="sm" onClick={() => setQuestion(topic)}>
@@ -103,13 +103,13 @@ export function Chat() {
         title: 'Error',
         description: formState.error,
       });
-      setMessages(prev => prev.filter(msg => msg.content !== 'Thinking...'));
+      setMessages(prev => prev.filter(msg => msg.content !== 'Sedang berpikir...'));
     }
 
     if (formState.answer) {
       setMessages(prev =>
         prev.map(msg =>
-          msg.content === 'Thinking...'
+          msg.content === 'Sedang berpikir...'
             ? { ...msg, content: formState.answer }
             : msg
         )
@@ -131,7 +131,7 @@ export function Chat() {
     setMessages(prev => [
       ...prev,
       { id: nanoid(), role: 'user', content: question },
-      { id: nanoid(), role: 'assistant', content: 'Thinking...' },
+      { id: nanoid(), role: 'assistant', content: 'Sedang berpikir...' },
     ]);
     
     const formData = new FormData(e.currentTarget);
@@ -152,7 +152,7 @@ export function Chat() {
         <BrainCircuit className="size-8 text-primary" />
         <div>
           <h1 className="text-xl font-headline font-semibold">Bahlil AI</h1>
-          <p className="text-sm text-muted-foreground">Your Indonesian Info Bot</p>
+          <p className="text-sm text-muted-foreground">Bot Info Indonesia Anda</p>
         </div>
       </CardHeader>
       
@@ -162,7 +162,7 @@ export function Chat() {
             {messages.map((msg) => (
               <ChatMessage key={msg.id} message={msg} />
             ))}
-            {pending && messages[messages.length-1]?.content !== 'Thinking...' && <ChatMessage message={{id: 'thinking', role: 'assistant', content: 'Thinking...'}}/>}
+            {pending && messages[messages.length-1]?.content !== 'Sedang berpikir...' && <ChatMessage message={{id: 'thinking', role: 'assistant', content: 'Sedang berpikir...'}}/>}
           </div>
         </ScrollArea>
       </CardContent>
@@ -177,7 +177,7 @@ export function Chat() {
           >
             <Input
               name="question"
-              placeholder="Ask about Indonesia..."
+              placeholder="Tanya tentang Indonesia..."
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               className="flex-1"
