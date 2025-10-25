@@ -88,13 +88,37 @@ function SuggestedTopics({ topics, setQuestion }: { topics: string[], setQuestio
 
 export function Chat() {
   const [formState, formAction] = useFormState(getAiResponse, initialState);
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState('');
   const [suggestedTopics, setSuggestedTopics] = useState<string[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const { pending } = useFormStatus();
+
+  useEffect(() => {
+    try {
+      const storedMessages = localStorage.getItem('chatHistory');
+      if (storedMessages) {
+        setMessages(JSON.parse(storedMessages));
+      } else {
+        setMessages(initialMessages);
+      }
+    } catch (error) {
+      console.error("Failed to load messages from localStorage", error);
+      setMessages(initialMessages);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (messages.length > 0) {
+      try {
+        localStorage.setItem('chatHistory', JSON.stringify(messages));
+      } catch (error) {
+        console.error("Failed to save messages to localStorage", error);
+      }
+    }
+  }, [messages]);
 
   useEffect(() => {
     if (formState.error) {
